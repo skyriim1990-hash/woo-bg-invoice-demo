@@ -41,8 +41,7 @@ fictional. Each shot is cropped to the part this project is responsible for.
 
 **Cart: free shipping progress bar** (block cart), before and after the threshold.
 
-<img src="screenshots/03-cart-free-shipping-bar.png" alt="Cart with the progress bar: 67,00 EUR to go" width="520">
-<img src="screenshots/03b-cart-free-shipping-reached.png" alt="Cart with the bar showing free shipping" width="520">
+<img src="screenshots/03-cart-free-shipping-bar.png" alt="Cart with the progress bar: 67,00 EUR to go" width="408"> <img src="screenshots/03b-cart-free-shipping-reached.png" alt="Cart with the bar showing free shipping" width="408">
 
 ### Plugin
 
@@ -53,8 +52,7 @@ fictional. Each shot is cropped to the part this project is responsible for.
 **Admin order screen:** "Invoice details" in the billing column, and the edit form
 that the pencil icon opens.
 
-<img src="screenshots/05-admin-order-invoice-details.png" alt="Admin order screen with invoice details" width="300">
-<img src="screenshots/05b-admin-order-invoice-edit.png" alt="Admin order screen, invoice edit form" width="300">
+<img src="screenshots/05-admin-order-invoice-details.png" alt="Admin order screen with invoice details" width="400"> <img src="screenshots/05b-admin-order-invoice-edit.png" alt="Admin order screen, invoice edit form" width="400">
 
 **Settings page** (WooCommerce > Invoice fields).
 
