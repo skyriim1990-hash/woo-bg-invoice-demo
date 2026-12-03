@@ -1,5 +1,7 @@
 # WooCommerce demo: Storefront child theme + Bulgarian invoice fields
 
+[![CI](https://github.com/skyriim1990-hash/woo-bg-invoice-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/skyriim1990-hash/woo-bg-invoice-demo/actions/workflows/ci.yml)
+
 A small WooCommerce store for the Bulgarian market ("Тихо ателие", a fictional
 shop), built as a portfolio project. It consists of:
 
@@ -167,17 +169,38 @@ under WP-CLI; opened over HTTP it exits without output.
 composer install
 composer lint        # PHPCS: WordPress + PHPCompatibilityWP
 composer lint:fix    # PHPCBF: auto-fix what can be fixed
+composer test        # PHPUnit unit tests
 ```
 
-`phpcs.xml.dist` checks the theme, the plugin and `bin/`, with text domains,
-prefixes (`scdemo`, `bgif`, `BG_Invoice_Fields`) and the WooCommerce
+`phpcs.xml.dist` checks the theme, the plugin, `bin/` and `tests/`, with text
+domains, prefixes (`scdemo`, `bgif`, `BG_Invoice_Fields`) and the WooCommerce
 capabilities configured.
+
+### Unit tests
+
+`tests/` has PHPUnit tests for the parts that are pure logic:
+
+- `ValidatorTest`: valid and invalid EIK / VAT numbers (8, 9, 10, 12, 13, 14
+  digits, letters, a trailing newline, wrong country prefix...), normalisation
+  of whitespace and case, sanitising (tags, arrays), and the required /
+  optional rules of `Validator::validate()`;
+- `FieldsTest`: required fields, meta key format, input names;
+- `SettingsTest`: defaults, label fallback, whitelist sanitising.
+
+They run **without WordPress or WooCommerce**: `tests/bootstrap.php` replaces the
+few WordPress functions the classes use. The checkout, HPOS storage, emails and
+admin screen need a real WordPress and are not covered by automated tests (see
+below).
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the PHP syntax check, PHPCS and
+PHPUnit on PHP 8.0, 8.2 and 8.3 for every push and pull request.
 
 ## What was checked
 
-This project has no automated unit tests; it was verified by running it:
+Automated: the PHPUnit tests above. The rest was verified by running the
+project:
 
-- `php -l` on every PHP file and PHPCS on the whole code base: no errors or warnings.
+- `php -l` on every PHP file, PHPCS on the whole code base and PHPUnit: no errors or warnings, all tests green.
 - Theme and plugin activated through WP-CLI; `WP_DEBUG` and `WP_DEBUG_LOG` on,
   `debug.log` empty after all runs.
 - Test orders with cash on delivery through **both** checkouts: without
@@ -206,10 +229,11 @@ This project has no automated unit tests; it was verified by running it:
   `window.wc` directly. The checkout can also log a `getValidationError`
   `useSelect` warning from WooCommerce's own blocks code. It was seen with
   `SCRIPT_DEBUG` on, which is probably the reason, but this was not verified.
-- **Compatibility** was tested on one version combination only (see Requirements).
+- **Compatibility** of the whole plugin was tested on one version combination only (see Requirements). CI runs the unit tests on PHP 8.0, 8.2 and 8.3, but not against other WordPress or WooCommerce versions.
+- **Test coverage is partial.** The validation logic is unit tested; the WooCommerce integration (both checkouts, HPOS, admin, emails) was checked by hand, not by automated integration tests.
 - **EIK validation is a format check** (9 or 13 digits). It does not verify the
   check digit or look the company up in the Commerce Register.
 
 ## License
 
-GPL-2.0-or-later.
+GPL-2.0-or-later, see [LICENSE](LICENSE).
