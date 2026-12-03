@@ -5,6 +5,7 @@
 	<file>themes/storefront-child-demo</file>
 	<file>plugins/bg-invoice-fields</file>
 	<file>bin</file>
+	<file>tests</file>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>
@@ -46,5 +47,13 @@
 				<element value="BG_Invoice_Fields"/>
 			</property>
 		</properties>
+	</rule>
+
+	<!-- Tests: PHPUnit naming (ValidatorTest.php) and global WordPress stand-ins (functions, WP_Error) are intentional. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>*/tests/*</exclude-pattern>
 	</rule>
 </ruleset>
