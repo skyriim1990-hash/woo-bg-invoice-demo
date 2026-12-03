@@ -94,8 +94,9 @@ Invoice details in the customer email:
 ## Requirements
 
 - WordPress 6.5+ and PHP 8.0+ are declared. Developed and run on WordPress 7.1
-  and PHP 8.2. PHP 8.0 compatibility is checked statically with
-  PHPCompatibilityWP; the code was not run on PHP 8.0 or WordPress 6.5.
+  and PHP 8.2. On PHP 8.0, 8.2 and 8.3 the syntax check, PHPCS (with
+  PHPCompatibilityWP) and the unit tests pass in CI. The full plugin was not run
+  on PHP 8.0 or on WordPress 6.5.
 - WooCommerce **11.3** (the only version tested), Storefront 4.x.
 - WP-CLI for the seed script; Composer only for the coding standards tools.
 
