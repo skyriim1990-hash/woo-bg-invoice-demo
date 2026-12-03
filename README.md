@@ -25,19 +25,44 @@ shop), built as a portfolio project. It consists of:
 
 ## Screenshots
 
-All screenshots are taken from the local demo store. Product photos are the
+Taken from the local demo store at 2x resolution. Product photos are the
 WooCommerce placeholder image; all names, the address and the products are
-fictional.
+fictional. Each shot is cropped to the part this project is responsible for.
 
-| | |
-|---|---|
-| **Shop: percentage sale badges** (`-25%`, `-20%`, `До -19%` for the variable product)<br>![Shop](screenshots/01-shop.png) | **Product page: trust block** under the button<br>![Product](screenshots/02-product-trust-badges.png) |
-| **Cart: free shipping progress bar** (block cart)<br>![Cart](screenshots/03-cart-free-shipping-bar.jpg) | **Block checkout: invoice fields** appear when the checkbox is ticked<br>![Checkout](screenshots/04-block-checkout-invoice-fields.jpg) |
-| **Admin order screen: "Invoice details"** in the billing column (the pencil icon opens the edit form)<br>![Admin order](screenshots/05-admin-order-invoice-details.jpg) | **Settings page** (WooCommerce > Invoice fields)<br>![Settings](screenshots/06-admin-settings-page.jpg) |
+### Child theme
 
-Invoice details in the customer email:
+**Shop: percentage sale badges** (`-25%`, `-20%`, and `До -19%` for the variable product).
 
-![Email](screenshots/07-email-invoice-details.png)
+<img src="screenshots/01-shop.png" alt="Shop grid with percentage sale badges" width="760">
+
+**Product page: trust block** under the "Add to cart" button.
+
+<img src="screenshots/02-product-trust-badges.png" alt="Product page with the trust block" width="760">
+
+**Cart: free shipping progress bar** (block cart), before and after the threshold.
+
+<img src="screenshots/03-cart-free-shipping-bar.png" alt="Cart with the progress bar: 67,00 EUR to go" width="520">
+<img src="screenshots/03b-cart-free-shipping-reached.png" alt="Cart with the bar showing free shipping" width="520">
+
+### Plugin
+
+**Block checkout:** the invoice fields appear when "Искам фактура" is ticked.
+
+<img src="screenshots/04-block-checkout-invoice-fields.png" alt="Block checkout with the invoice fields" width="560">
+
+**Admin order screen:** "Invoice details" in the billing column, and the edit form
+that the pencil icon opens.
+
+<img src="screenshots/05-admin-order-invoice-details.png" alt="Admin order screen with invoice details" width="300">
+<img src="screenshots/05b-admin-order-invoice-edit.png" alt="Admin order screen, invoice edit form" width="300">
+
+**Settings page** (WooCommerce > Invoice fields).
+
+<img src="screenshots/06-admin-settings-page.png" alt="Settings page" width="760">
+
+**Customer email** with the invoice details.
+
+<img src="screenshots/07-email-invoice-details.png" alt="Order email with invoice details" width="520">
 
 ## Features
 
