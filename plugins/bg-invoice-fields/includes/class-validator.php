@@ -46,7 +46,7 @@ final class Validator {
 	 * @return bool
 	 */
 	public static function is_valid_eik( $eik ) {
-		return 1 === preg_match( '/^(\d{9}|\d{13})$/', $eik );
+		return 1 === preg_match( '/^(\d{9}|\d{13})$/D', $eik );
 	}
 
 	/**
@@ -56,7 +56,7 @@ final class Validator {
 	 * @return bool
 	 */
 	public static function is_valid_vat( $vat ) {
-		return 1 === preg_match( '/^BG\d{9,10}$/', $vat );
+		return 1 === preg_match( '/^BG\d{9,10}$/D', $vat );
 	}
 
 	/**
