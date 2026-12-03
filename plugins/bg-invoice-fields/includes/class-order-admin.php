@@ -109,7 +109,8 @@ final class Order_Admin {
 				<?php wp_nonce_field( self::NONCE_ACTION, self::NONCE_NAME ); ?>
 				<p class="form-field form-field-wide">
 					<label>
-						<input type="checkbox" name="<?php echo esc_attr( Fields::input_name( Fields::WANTS_INVOICE ) ); ?>" value="1" <?php checked( $wants_invoice ); ?> />
+						<?php // WooCommerce admin CSS sets "width: 100%" on inputs in the order columns, which would stretch a checkbox into a bar. ?>
+						<input type="checkbox" style="width: auto;" name="<?php echo esc_attr( Fields::input_name( Fields::WANTS_INVOICE ) ); ?>" value="1" <?php checked( $wants_invoice ); ?> />
 						<?php echo esc_html( $this->settings->get_label( Fields::WANTS_INVOICE ) ); ?>
 					</label>
 				</p>
