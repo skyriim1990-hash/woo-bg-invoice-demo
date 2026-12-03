@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<ruleset name="woo-demo">
+	<description>WordPress Coding Standards for the child theme, the plugin and the seed script.</description>
+
+	<file>themes/storefront-child-demo</file>
+	<file>plugins/bg-invoice-fields</file>
+	<file>bin</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Minimum supported versions (also declared in the theme/plugin headers). -->
+	<config name="testVersion" value="8.0-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Text domains used in the project. "woocommerce" is reused on purpose for one core string. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="storefront-child-demo"/>
+				<element value="bg-invoice-fields"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Capabilities registered by WooCommerce (not by WordPress core). -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_woocommerce"/>
+				<element value="edit_shop_orders"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Prefixes for global functions, constants, hooks and namespaces. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="scdemo"/>
+				<element value="bgif"/>
+				<element value="BG_Invoice_Fields"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

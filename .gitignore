@@ -1,0 +1,29 @@
+# Whitelist: the repository tracks only this project's own code.
+# Everything else in wp-content (WooCommerce, Storefront, uploads, languages,
+# caches, logs, vendor/) is ignored.
+
+/*
+!/.gitignore
+!/README.md
+!/HOW-IT-WORKS.bg.md
+!/composer.json
+!/composer.lock
+!/phpcs.xml.dist
+!/bin/
+!/screenshots/
+
+# Only the child theme and the plugin from the shared folders.
+!/themes/
+/themes/*
+!/themes/storefront-child-demo/
+
+!/plugins/
+/plugins/*
+!/plugins/bg-invoice-fields/
+
+# Editor / OS noise inside the tracked folders.
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
