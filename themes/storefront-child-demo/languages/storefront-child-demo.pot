@@ -1,0 +1,85 @@
+# Copyright (C) 2026 skyriim1990-hash
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Storefront Child Demo 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/storefront-child-demo\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T12:30:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: storefront-child-demo\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Storefront Child Demo"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/skyriim1990-hash"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Minimal Storefront child theme for a WooCommerce demo store: free-shipping progress bar, trust badges under \"Add to cart\" and a percentage sale badge. All changes are made through hooks and WooCommerce template overrides."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "skyriim1990-hash"
+msgstr ""
+
+#. translators: %s: remaining amount, e.g. "12,50 €".
+#: inc/free-shipping.php:108
+#, php-format
+msgid "You are %s away from free shipping."
+msgstr ""
+
+#: inc/free-shipping.php:109
+msgid "Your order qualifies for free shipping."
+msgstr ""
+
+#. translators: %d: discount percentage.
+#: inc/sale-badge.php:82
+#, php-format
+msgid "Up to -%d%%"
+msgstr ""
+
+#. translators: %d: discount percentage.
+#: inc/sale-badge.php:86
+#, php-format
+msgid "-%d%%"
+msgstr ""
+
+#: inc/trust-badges.php:31
+msgid "Delivery across Bulgaria"
+msgstr ""
+
+#: inc/trust-badges.php:32
+msgid "To your address or to a courier office."
+msgstr ""
+
+#: inc/trust-badges.php:36
+msgid "Easy returns"
+msgstr ""
+
+#: inc/trust-badges.php:37
+msgid "14 days to change your mind."
+msgstr ""
+
+#: inc/trust-badges.php:41
+msgid "Pay on delivery"
+msgstr ""
+
+#: inc/trust-badges.php:42
+msgid "Pay in cash when you receive your order."
+msgstr ""
+
+#: inc/trust-badges.php:127
+msgid "Why shop with us"
+msgstr ""
