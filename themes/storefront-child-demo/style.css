@@ -1,0 +1,166 @@
+/*
+Theme Name:   Storefront Child Demo
+Theme URI:    https://github.com/skyriim1990-hash
+Description:  Minimal Storefront child theme for a WooCommerce demo store: free-shipping progress bar, trust badges under "Add to cart" and a percentage sale badge. All changes are made through hooks and WooCommerce template overrides.
+Author:       skyriim1990-hash
+Template:     storefront
+Version:      1.0.0
+Requires at least: 6.5
+Requires PHP: 8.0
+License:      GPL-2.0-or-later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  storefront-child-demo
+Domain Path:  /languages
+WC requires at least: 11.3
+*/
+
+/*
+ * Global styles. Storefront enqueues this file automatically for child themes
+ * (handle "storefront-child-style", see Storefront::child_scripts()).
+ * Feature-specific styles live in assets/css and are loaded only where needed.
+ */
+
+:root {
+	--scdemo-color-text: #3d3c3a;
+	--scdemo-color-heading: #1d1d1b;
+	--scdemo-color-muted: #75736f;
+	--scdemo-color-accent: #8a6a4f;
+	--scdemo-color-surface: #f6f4f1;
+	--scdemo-color-border: #e6e2dc;
+	--scdemo-color-success: #4f7a5a;
+	--scdemo-radius: 6px;
+	--scdemo-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Typography: system font stack instead of a Google Font (one less external request). */
+body,
+button,
+input,
+select,
+textarea,
+.button {
+	font-family: var(--scdemo-font);
+}
+
+body {
+	color: var(--scdemo-color-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title a,
+.product_title {
+	color: var(--scdemo-color-heading);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+/* Header: lighter, with a thin divider instead of a heavy block. */
+.site-header {
+	border-bottom: 1px solid var(--scdemo-color-border);
+	padding-top: 1.5em;
+}
+
+.site-header .site-branding .site-title {
+	font-size: 1.6em;
+}
+
+.main-navigation ul li a,
+.site-header-cart .cart-contents {
+	font-size: 0.95em;
+}
+
+/* Buttons: flat, rounded, no gradients. */
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"],
+.button,
+.added_to_cart {
+	border-radius: var(--scdemo-radius);
+	font-weight: 500;
+	padding: 0.8em 1.6em;
+	transition: opacity 0.15s ease;
+}
+
+button:hover,
+.button:hover,
+input[type="submit"]:hover {
+	opacity: 0.85;
+}
+
+/* Product grid: more air, quieter typography. */
+ul.products li.product {
+	text-align: left;
+}
+
+ul.products li.product img {
+	border-radius: var(--scdemo-radius);
+	background: var(--scdemo-color-surface);
+}
+
+ul.products li.product .woocommerce-loop-product__title {
+	font-size: 1em;
+	font-weight: 500;
+	color: var(--scdemo-color-heading);
+}
+
+ul.products li.product .price {
+	color: var(--scdemo-color-text);
+	font-weight: 600;
+}
+
+.price del {
+	color: var(--scdemo-color-muted);
+	opacity: 1;
+}
+
+.price ins {
+	color: var(--scdemo-color-accent);
+}
+
+/* Percentage sale badge (template override: woocommerce/loop/sale-flash.php). */
+.onsale {
+	border: 0;
+	border-radius: 999px;
+	background: var(--scdemo-color-accent);
+	color: #fff;
+	font-size: 0.8em;
+	font-weight: 600;
+	padding: 0.25em 0.75em;
+	text-transform: none;
+}
+
+ul.products li.product .onsale {
+	position: absolute;
+	top: 0.75em;
+	left: 0.75em;
+	z-index: 1;
+}
+
+ul.products li.product {
+	position: relative;
+}
+
+/* Single product. */
+.single-product div.product .product_title {
+	font-size: 2em;
+}
+
+.single-product div.product p.price {
+	font-size: 1.4em;
+	color: var(--scdemo-color-heading);
+}
+
+.single-product div.product .woocommerce-product-gallery img {
+	border-radius: var(--scdemo-radius);
+}
+
+/* Footer: soft surface, smaller text. */
+.site-footer {
+	border-top: 1px solid var(--scdemo-color-border);
+	font-size: 0.9em;
+}
