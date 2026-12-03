@@ -1,0 +1,133 @@
+# Copyright (C) 2026 skyriim1990-hash
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BG Invoice Fields 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bg-invoice-fields\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T12:30:31+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bg-invoice-fields\n"
+
+#. Plugin Name of the plugin
+#: bg-invoice-fields.php
+msgid "BG Invoice Fields"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: bg-invoice-fields.php
+msgid "https://github.com/skyriim1990-hash"
+msgstr ""
+
+#. Description of the plugin
+#: bg-invoice-fields.php
+msgid "Invoice details for Bulgarian WooCommerce stores (company, EIK, VAT number, MOL, registered address). Works with the block checkout and the classic shortcode checkout."
+msgstr ""
+
+#. Author of the plugin
+#: bg-invoice-fields.php
+msgid "skyriim1990-hash"
+msgstr ""
+
+#. translators: %s: field label, e.g. "VAT number".
+#: includes/class-block-checkout.php:86
+#, php-format
+msgid "%s (optional)"
+msgstr ""
+
+#: includes/class-order-admin.php:90
+#: templates/emails/invoice-details.php:17
+#: templates/emails/plain/invoice-details.php:17
+#: templates/order/invoice-details.php:17
+msgid "Invoice details"
+msgstr ""
+
+#: includes/class-order-admin.php:94
+msgid "No invoice requested."
+msgstr ""
+
+#. translators: %s: validation error message.
+#: includes/class-order-admin.php:169
+#, php-format
+msgid "Invoice details were not saved: %s"
+msgstr ""
+
+#: includes/class-settings.php:90
+msgid "I want an invoice"
+msgstr ""
+
+#: includes/class-settings.php:91
+msgid "Company name"
+msgstr ""
+
+#: includes/class-settings.php:92
+msgid "EIK / BULSTAT"
+msgstr ""
+
+#: includes/class-settings.php:93
+msgid "VAT number"
+msgstr ""
+
+#: includes/class-settings.php:94
+msgid "Responsible person (MOL)"
+msgstr ""
+
+#: includes/class-settings.php:95
+msgid "Registered address"
+msgstr ""
+
+#: includes/class-settings.php:130
+#: includes/class-settings.php:131
+msgid "Invoice fields"
+msgstr ""
+
+#: includes/class-settings.php:147
+msgid "Settings"
+msgstr ""
+
+#: includes/class-settings.php:168
+msgid "General"
+msgstr ""
+
+#: includes/class-settings.php:172
+msgid "Invoice fields at checkout"
+msgstr ""
+
+#: includes/class-settings.php:181
+msgid "Field labels"
+msgstr ""
+
+#: includes/class-settings.php:227
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/class-settings.php:253
+msgid "Show the \"I want an invoice\" checkbox and the invoice fields in the block and classic checkout"
+msgstr ""
+
+#: includes/class-settings.php:255
+msgid "When switched off, invoice details of existing orders are still shown in the admin and in emails."
+msgstr ""
+
+#: includes/class-settings.php:265
+msgid "Leave a field empty to use the default (translated) label."
+msgstr ""
+
+#: includes/class-validator.php:68
+msgid "EIK must contain exactly 9 or 13 digits."
+msgstr ""
+
+#: includes/class-validator.php:77
+msgid "The VAT number must start with BG followed by 9 or 10 digits."
+msgstr ""
+
+#. translators: %s: field label, e.g. "Company name".
+#: includes/class-validator.php:124
+#, php-format
+msgid "%s is a required field."
+msgstr ""

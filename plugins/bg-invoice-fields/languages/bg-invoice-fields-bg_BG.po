@@ -1,0 +1,90 @@
+# Bulgarian translation for BG Invoice Fields.
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: BG Invoice Fields 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/skyriim1990-hash\n"
+"Language-Team: Bulgarian\n"
+"Language: bg_BG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: bg-invoice-fields\n"
+
+#. Plugin Name of the plugin
+msgid "BG Invoice Fields"
+msgstr "BG Invoice Fields – полета за фактура"
+
+#. Description of the plugin
+msgid "Invoice details for Bulgarian WooCommerce stores (company, EIK, VAT number, MOL, registered address). Works with the block checkout and the classic shortcode checkout."
+msgstr "Данни за фактура за български магазини с WooCommerce (фирма, ЕИК, ДДС номер, МОЛ, адрес на регистрация). Работи с блоковия и с класическия checkout."
+
+msgid "Invoice details"
+msgstr "Данни за фактура"
+
+msgid "No invoice requested."
+msgstr "Не е поискана фактура."
+
+#. translators: %s: validation error message.
+msgid "Invoice details were not saved: %s"
+msgstr "Данните за фактура не са записани: %s"
+
+msgid "I want an invoice"
+msgstr "Искам фактура"
+
+msgid "Company name"
+msgstr "Име на фирма"
+
+msgid "EIK / BULSTAT"
+msgstr "ЕИК / Булстат"
+
+msgid "VAT number"
+msgstr "ДДС номер"
+
+msgid "Responsible person (MOL)"
+msgstr "МОЛ"
+
+msgid "Registered address"
+msgstr "Адрес на регистрация"
+
+msgid "Invoice fields"
+msgstr "Полета за фактура"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "General"
+msgstr "Общи"
+
+msgid "Invoice fields at checkout"
+msgstr "Полета за фактура при поръчка"
+
+msgid "Field labels"
+msgstr "Етикети на полетата"
+
+msgid "You do not have permission to access this page."
+msgstr "Нямате права за достъп до тази страница."
+
+msgid "Show the \"I want an invoice\" checkbox and the invoice fields in the block and classic checkout"
+msgstr "Показвай отметката „Искам фактура“ и полетата за фактура в блоковия и в класическия checkout"
+
+msgid "When switched off, invoice details of existing orders are still shown in the admin and in emails."
+msgstr "Когато е изключено, данните за фактура на вече направени поръчки продължават да се показват в админа и в имейлите."
+
+msgid "Leave a field empty to use the default (translated) label."
+msgstr "Оставете поле празно, за да се ползва етикетът по подразбиране (преведен)."
+
+msgid "EIK must contain exactly 9 or 13 digits."
+msgstr "ЕИК трябва да съдържа точно 9 или 13 цифри."
+
+msgid "The VAT number must start with BG followed by 9 or 10 digits."
+msgstr "ДДС номерът трябва да започва с BG, последвано от 9 или 10 цифри."
+
+#. translators: %s: field label, e.g. "Company name".
+msgid "%s is a required field."
+msgstr "„%s“ е задължително поле."
+
+#. translators: %s: field label, e.g. "VAT number".
+msgid "%s (optional)"
+msgstr "%s (по избор)"
