@@ -1,0 +1,215 @@
+# WooCommerce demo: Storefront child theme + Bulgarian invoice fields
+
+A small WooCommerce store for the Bulgarian market ("Тихо ателие", a fictional
+shop), built as a portfolio project. It consists of:
+
+- **`storefront-child-demo`** – a Storefront child theme that adds a free
+  shipping progress bar, a trust block under "Add to cart" and a percentage
+  sale badge, all through hooks and proper template overrides;
+- **`bg-invoice-fields`** – a plugin that adds Bulgarian invoice details
+  (company, EIK, VAT number, MOL, registered address) to the order, for both
+  the **block checkout** and the **classic shortcode checkout**, with HPOS
+  support, validation, an admin screen, emails and a settings page.
+
+> **Кратко на български.** Демо магазин за WooCommerce с Storefront child тема
+> (лента „остават ти X € до безплатна доставка“, блок „доверие“ под бутона
+> „Добави в количката“, процент върху етикета за намаление) и плъгин за
+> фактура към поръчката (отметка „Искам фактура“, фирма, ЕИК, ДДС номер, МОЛ,
+> адрес). Работи с блоковия и класическия checkout, съвместим е с HPOS,
+> валидира ЕИК (9 или 13 цифри) и ДДС номер (`BG` + 9 или 10 цифри) от страна
+> на сървъра, показва данните в админа и в имейлите и има страница с
+> настройки. Кодът минава през WordPress Coding Standards. Подробно обяснение
+> на български: [HOW-IT-WORKS.bg.md](HOW-IT-WORKS.bg.md).
+
+## Screenshots
+
+All screenshots are taken from the local demo store. Product photos are the
+WooCommerce placeholder image; all names, the address and the products are
+fictional.
+
+| | |
+|---|---|
+| **Shop: percentage sale badges** (`-25%`, `-20%`, `До -19%` for the variable product)<br>![Shop](screenshots/01-shop.png) | **Product page: trust block** under the button<br>![Product](screenshots/02-product-trust-badges.png) |
+| **Cart: free shipping progress bar** (block cart)<br>![Cart](screenshots/03-cart-free-shipping-bar.jpg) | **Block checkout: invoice fields** appear when the checkbox is ticked<br>![Checkout](screenshots/04-block-checkout-invoice-fields.jpg) |
+| **Admin order screen: "Invoice details"** in the billing column (the pencil icon opens the edit form)<br>![Admin order](screenshots/05-admin-order-invoice-details.jpg) | **Settings page** (WooCommerce > Invoice fields)<br>![Settings](screenshots/06-admin-settings-page.jpg) |
+
+Invoice details in the customer email:
+
+![Email](screenshots/07-email-invoice-details.png)
+
+## Features
+
+### Child theme `storefront-child-demo`
+
+- **Free shipping progress bar** in the cart ("You are 67,00 € away from free
+  shipping."). The threshold is not hard-coded: it is read from the free
+  shipping method of the shipping zone that matches the customer's address
+  (methods set to "A minimum order amount" or "… OR a coupon"). Works in the
+  classic cart (`woocommerce_before_cart_table`) and in the block cart
+  (`render_block_woocommerce/cart` + a small script that subscribes to the
+  `wc/store/cart` data store, so the bar updates without a page reload).
+- **Paid rates are hidden once shipping is free** (`woocommerce_package_rates`).
+  Otherwise WooCommerce keeps the previously selected paid courier method and
+  the bar would say "free" while the totals still charge shipping. Local pickup
+  is kept. Switch it off with
+  `add_filter( 'scdemo_hide_paid_rates_when_free', '__return_false' );`.
+- **Trust block** (delivery, returns, payment) under the "Add to cart" button
+  (`woocommerce_after_add_to_cart_form`), with inline SVG icons. The list is
+  filterable with `scdemo_trust_badges`.
+- **Percentage sale badge** instead of "Sale!": two WooCommerce template
+  overrides (`woocommerce/loop/sale-flash.php` and
+  `woocommerce/single-product/sale-flash.php`). Variable products show
+  "До -19%" (the biggest discount among the variations).
+  Filter: `scdemo_sale_percentage`.
+- **Assets are loaded only where they are needed**: the bar CSS/JS on the cart
+  page, the trust block CSS on single product pages. Google Fonts requested by
+  Storefront are dequeued (system font stack, no third-party request).
+- bg_BG translation of the theme strings.
+
+### Plugin `bg-invoice-fields`
+
+- Checkbox **"I want an invoice"**. When ticked, the fields company name, EIK,
+  VAT number (optional), MOL and registered address are shown; they are
+  required only in that case.
+- **Validation (server side):** EIK = 9 or 13 digits; VAT number = `BG` + 9 or
+  10 digits. Spaces are removed and the VAT number is upper-cased before the
+  check (`bg 123 456 789` is accepted).
+- **Block checkout** through the Additional Checkout Fields API, **classic
+  checkout** through the usual checkout hooks. Both write the same data.
+- **HPOS compatible** (declared with `FeaturesUtil::declare_compatibility`);
+  all order data goes through the `WC_Order` CRUD API.
+- **Admin:** invoice details on the order screen, view and edit (nonce +
+  capability check), with errors reported through WooCommerce's own notices.
+- **Emails and order pages:** the details appear in all order emails (HTML and
+  plain text) and on the "order received" and "My account > View order" pages,
+  through overridable templates (copy them to
+  `yourtheme/bg-invoice-fields/`).
+- **Settings page** under WooCommerce > Invoice fields (Settings API): switch
+  the checkout fields on/off and change the labels. Switching off only hides
+  the fields at checkout; existing invoice data stays visible.
+- bg_BG translation (`.po`/`.mo`).
+
+## Requirements
+
+- WordPress 6.5+ and PHP 8.0+ are declared. Developed and run on WordPress 7.1
+  and PHP 8.2. PHP 8.0 compatibility is checked statically with
+  PHPCompatibilityWP; the code was not run on PHP 8.0 or WordPress 6.5.
+- WooCommerce **11.3** (the only version tested), Storefront 4.x.
+- WP-CLI for the seed script; Composer only for the coding standards tools.
+
+## Installation
+
+1. Copy `themes/storefront-child-demo/` to `wp-content/themes/` and
+   `plugins/bg-invoice-fields/` to `wp-content/plugins/`.
+2. Install and activate WooCommerce and the Storefront parent theme.
+3. Activate the child theme and the plugin.
+4. Optional: WooCommerce > Invoice fields to change the labels.
+
+For the free shipping bar to appear, create a shipping zone with a **Free
+shipping** method set to "A minimum order amount" (the seed script does this).
+
+## Demo data (seed script)
+
+`bin/seed-demo-store.php` turns a fresh WordPress + WooCommerce install into
+the demo store used for the screenshots:
+
+- store name, fictional address in Plovdiv, currency **EUR**, selling to Bulgaria only;
+- shipping zone **България**: courier 5,90 € + free shipping over **100 €**;
+- **Cash on delivery** enabled;
+- 6 products (5 simple, 1 variable, 3 on sale) in 4 categories, using the WooCommerce placeholder image;
+- WooCommerce pages renamed to Bulgarian and a main menu.
+
+Run it from the WordPress root after activating WooCommerce:
+
+```bash
+wp eval-file wp-content/bin/seed-demo-store.php
+```
+
+The script is idempotent: products are matched by SKU and the shipping zone
+by name, so running it again updates instead of duplicating. It only runs
+under WP-CLI; opened over HTTP it exits without output.
+
+## Techniques used
+
+| Area | What is used |
+|---|---|
+| Hooks | Action and filter hooks only; the parent theme and WooCommerce are never edited. Custom filters (`scdemo_*`, `bgif_invoice_rows`) make the behaviour extensible. |
+| Template overrides | `woocommerce/loop/sale-flash.php`, `woocommerce/single-product/sale-flash.php` in the child theme; plugin templates overridable from the theme via `wc_get_template()`. |
+| Block checkout | `woocommerce_register_additional_checkout_field()` with JSON Schema `hidden`/`required` rules (evaluated in the browser and again on the server), `validate_callback`, `sanitize_callback`. |
+| Classic checkout | `woocommerce_after_checkout_billing_form`, `woocommerce_after_checkout_validation`, `woocommerce_checkout_create_order`. |
+| HPOS | Compatibility declaration, CRUD API only (`get_meta`, `update_meta_data`, `delete_meta_data`, `save`), no direct post meta or SQL. |
+| Block cart | `render_block_woocommerce/cart` filter plus `wp.data.subscribe` on the `wc/store/cart` store. |
+| Settings | WordPress Settings API, whitelist sanitisation, capability `manage_woocommerce`. |
+| Assets | `wp_enqueue_*`, conditional loading per page, script dependencies, `defer` strategy, `wp_add_inline_script` for data. |
+| i18n | Text domains, `.pot`/`.po`/`.mo` generated with `wp i18n`, translator comments, strings shared between PHP and JS. |
+| Quality | WordPress Coding Standards + PHPCompatibilityWP through Composer, `defined( 'ABSPATH' ) \|\| exit;` in every file, prefixes for all globals. |
+
+### Security
+
+- **Input:** every posted value goes through `Validator::sanitize()`
+  (`sanitize_text_field`, whitespace removal); arrays are rejected.
+- **Output:** everything printed is escaped (`esc_html`, `esc_attr`,
+  `wp_kses` with an allowlist for the inline SVG icons).
+- **Nonces:** the classic checkout relies on WooCommerce's own checkout nonce
+  (verified in `WC_Checkout::process_checkout()` before the hooks run); the
+  admin order form has its own nonce; the settings page uses `settings_fields()`.
+- **Capabilities:** `edit_shop_orders` for saving invoice data on an order,
+  `manage_woocommerce` for the settings page.
+- **Validation cannot be bypassed from the browser:** the block checkout rules
+  run in the Store API, the classic checkout validates in
+  `woocommerce_after_checkout_validation`, and the admin form validates before saving.
+- **Uninstall** (`uninstall.php`) removes only the plugin's own option; order
+  data is business data and is kept.
+
+## Code quality
+
+```bash
+composer install
+composer lint        # PHPCS: WordPress + PHPCompatibilityWP
+composer lint:fix    # PHPCBF: auto-fix what can be fixed
+```
+
+`phpcs.xml.dist` checks the theme, the plugin and `bin/`, with text domains,
+prefixes (`scdemo`, `bgif`, `BG_Invoice_Fields`) and the WooCommerce
+capabilities configured.
+
+## What was checked
+
+This project has no automated unit tests; it was verified by running it:
+
+- `php -l` on every PHP file and PHPCS on the whole code base: no errors or warnings.
+- Theme and plugin activated through WP-CLI; `WP_DEBUG` and `WP_DEBUG_LOG` on,
+  `debug.log` empty after all runs.
+- Test orders with cash on delivery through **both** checkouts: without
+  invoice, with a valid invoice, with an invalid EIK (rejected with an error,
+  no order created).
+- Invoice data checked in the admin (view and edit), in the HPOS meta table,
+  and in the order emails caught by Mailpit (HTML; the plain-text template was not exercised).
+- Admin save checked for: no nonce, a user without the capability, invalid EIK,
+  valid edit, unticking the checkbox (details removed).
+- Browser run through cart and checkout with the console watched for errors.
+
+## Known limitations
+
+- **Untranslated strings from WooCommerce / Storefront.** The site runs in
+  `bg_BG`, but some strings still show in English, for example
+  "Showing all 6 results", "Proceed to Checkout", "Add coupons",
+  "Your cart is empty" (WooCommerce) and "1 item" in the header cart
+  (Storefront). They are missing from the official language packs
+  (`wp language plugin update --all` reports them up to date, and Storefront
+  has no `bg_BG` pack). They come from the parent theme and WooCommerce, not
+  from this project's code, so they are left as they are.
+- **Console warnings from WooCommerce core.** The Cart block page prints
+  `[WooCommerce] An inline or unknown script accessed wc.wcBlocksData without proper dependency declaration.`
+  It also appears with this project's script disabled; the theme script
+  declares `wc-blocks-data-store` as a dependency and does not touch
+  `window.wc` directly. The checkout can also log a `getValidationError`
+  `useSelect` warning from WooCommerce's own blocks code. It was seen with
+  `SCRIPT_DEBUG` on, which is probably the reason, but this was not verified.
+- **Compatibility** was tested on one version combination only (see Requirements).
+- **EIK validation is a format check** (9 or 13 digits). It does not verify the
+  check digit or look the company up in the Commerce Register.
+
+## License
+
+GPL-2.0-or-later.
