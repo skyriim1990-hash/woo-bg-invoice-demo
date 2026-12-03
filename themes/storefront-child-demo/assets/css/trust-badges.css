@@ -1,0 +1,38 @@
+/* Trust badges under "Add to cart" (single product only). */
+
+.scdemo-trust {
+	display: grid;
+	gap: 0.9em;
+	margin: 1.5em 0;
+	padding: 1.25em 0 0;
+	list-style: none;
+	border-top: 1px solid var(--scdemo-color-border);
+}
+
+.scdemo-trust__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75em;
+	margin: 0;
+}
+
+.scdemo-trust__icon {
+	flex: 0 0 24px;
+	color: var(--scdemo-color-accent);
+}
+
+.scdemo-trust__body {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.4;
+}
+
+.scdemo-trust__title {
+	color: var(--scdemo-color-heading);
+	font-weight: 600;
+}
+
+.scdemo-trust__text {
+	color: var(--scdemo-color-muted);
+	font-size: 0.9em;
+}
