@@ -8,6 +8,10 @@
 !/HOW-IT-WORKS.bg.md
 !/composer.json
 !/composer.lock
+!/LICENSE
+!/phpunit.xml.dist
+!/tests/
+!/.github/
 !/phpcs.xml.dist
 !/bin/
 !/screenshots/
